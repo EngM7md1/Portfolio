@@ -1,0 +1,61 @@
+:root {
+  --color-primary: #1a1a2e;
+  --color-secondary: #22fff4;
+  --color-tertiary: #0f3460;
+  --color-light: #f5f6fa;
+  --color-accent: #ffd369;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 px-4 md:px-8 lg:px-16 relative z-10;
+  }
+
+  .heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold mb-6;
+  }
+
+  .subheading {
+    @apply text-xl md:text-2xl text-tertiary mb-8;
+  }
+
+  .nav-link {
+    @apply text-[color:var(--color-light)] hover:text-[color:var(--color-secondary)] cursor-pointer capitalize transition-all duration-300 
+           hover:shadow-neon px-3 py-1 rounded-md hover:bg-secondary/10;
+  }
+
+  .social-icon {
+    @apply text-secondary hover:text-light transition-all duration-300 hover:shadow-neon;
+  }
+
+  .neon-text {
+    color: var(--color-secondary);
+    @apply filter drop-shadow-neon-text;
+  }
+
+  .neon-button {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    @apply font-semibold rounded-lg transition-all duration-300 hover:shadow-neon hover:bg-opacity-90;
+  }
+
+  .container {
+    @apply relative z-10;
+  }
+}
